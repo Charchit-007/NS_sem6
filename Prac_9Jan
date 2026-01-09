@@ -39,3 +39,52 @@ How to share ?
 -> openssl pkeyutl -encrypt -pubin -inkey AMpublic.pem -in csmessage.txt -out ecsmesg.txt
 3. Anuj decrypts the message using his private key
 -> openssl pkeyutl -decrypt -inkey priv.pem -in csemesg.txt -out dcsmesg.txt
+
+*************************************************************************************************************
+
+mkdir sign
+cd sign
+gpg --gen-key
+echo "test" > msg.txt
+gpg --armor --detach-sign msg.txt
+gpg --verify msg.txt.asc msg.txt
+
+
+user@pop-os:~$ mkdir sign
+user@pop-os:~$ cd sign
+user@pop-os:~/sign$ gpg --gen-key
+
+user@pop-os:~/sign$ gpg --armor --export charchitsuthar123@gmail.com > public.gpg
+user@pop-os:~/sign$ gpg --import public.gpg
+gpg: key 9D5D3D1BA605647B: "Charchit Suthar <charchitsuthar123@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+user@pop-os:~/sign$ cat public.gpg
+
+user@pop-os:~/sign$ echo test >msg.txt
+user@pop-os:~/sign$ gpg --sign-key charchitsuthar123@gmail.com
+
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: next trustdb check due at 2028-01-09
+sec  rsa3072/9D5D3D1BA605647B
+     created: 2026-01-09  expires: 2028-01-09  usage: SC  
+     trust: ultimate      validity: ultimate
+ssb  rsa3072/BC930CFDA8936D49
+     created: 2026-01-09  expires: 2028-01-09  usage: E   
+[ultimate] (1). Charchit Suthar <charchitsuthar123@gmail.com>
+
+"Charchit Suthar <charchitsuthar123@gmail.com>" was already signed by key 9D5D3D1BA605647B
+Nothing to sign with key 9D5D3D1BA605647B
+
+Key not changed so no update needed.
+user@pop-os:~/sign$ gpg --armor --detach-sig msg.txt
+user@pop-os:~/sign$ gpg --verify msg.txt.asc msg.txt
+gpg: Signature made Fri 09 Jan 2026 09:13:17 AM IST
+gpg:                using RSA key 671916B57ED0525BDB5295DD9D5D3D1BA605647B
+gpg: Good signature from "Charchit Suthar <charchitsuthar123@gmail.com>" [ultimate]
+user@pop-os:~/sign$ 
+
+
+
