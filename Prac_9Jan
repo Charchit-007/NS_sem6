@@ -1,0 +1,41 @@
+user@pop-os:~$ mkdir keys
+user@pop-os:~$ cd keys
+// Create Private key in priv.pem
+user@pop-os:~/keys$ openssl genrsa -out priv.pem 2048
+// Create public key 
+user@pop-os:~/keys$ openssl rsa -in priv.pem -pubout -out public.pem
+writing RSA key
+user@pop-os:~/keys$ cat public.pem
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6GTK0U1r/rqsewpE1Eo5
+lZ+64WJEucbpFsXoQPDSX0S3yOthKkEpZZXYeuiNcnu6i7OPkMKv6nYhcUMiJlnZ
+EuINbSRmZ+7/6rqy6lGMUhhyWb3keWbgwdvIhKyKQO7IstcyKNF3eNcuQkadITr0
+wViVdB6whNXIRoqb+kGNBOjoM/FN+baRQ7155Ulh2lXl/IUmT+2phRGeZV6Y8mk3
+UisvcVn1bJ6/ojUB8n7a5nS56ZwjHkOUj1hETd5+vPZ5fWKAmWLyBwSC/RrEnY6X
+awtlJ14Wv2ihaVxSzMMuFGlQMw366VGd+rn459SQ78AYV1Apf3yIAUJBq8jkeS/i
+NwIDAQAB
+-----END PUBLIC KEY-----
+user@pop-os:~/keys$ echo"Hi There"&>>message.txt
+// Encrypt the message
+user@pop-os:~/keys$ openssl pkeyutl -encrypt -pubin -inkey public.pem -in message.txt -out emsg.txt
+user@pop-os:~/keys$ cat emsg.txt
+�yt�T��~sI
+��O��Ϋ[������i.̏�{f�
+�9(�Ρx����V2ݻ��5�@vE�B�^K2�/����0E
+                                  �c�ݡX�Z�le��A-�RM�}�\T�������
+                                                               �l0~�Z�r�}����v%x��>0l
+pj?�I���/=��3�7������
+                     ����Ͳ��W2�/W����'�Y*
+*��M��m̆
+// Decrypt the message
+user@pop-os:~/keys$ openssl pkeyutl -decrypt -inkey priv.pem -in emsg.txt -out dmesg.txt
+user@pop-os:~/keys$ cat dmesg.txt
+echoHi There: command not found
+
+How to share ?
+1. Charchit creates a txt file containing a message
+-> echo "Hi AR" &>> csmessage.txt
+2. Charchit encrypts the message using Anuj's public key (share .pem file) 
+-> openssl pkeyutl -encrypt -pubin -inkey AMpublic.pem -in csmessage.txt -out ecsmesg.txt
+3. Anuj decrypts the message using his private key
+-> openssl pkeyutl -decrypt -inkey priv.pem -in csemesg.txt -out dcsmesg.txt
